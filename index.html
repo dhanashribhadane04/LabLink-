@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Lab Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "tdaj3ug4s4");
+</script>
+
+    
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="app" class="min-h-screen flex flex-col">
+
+        <!-- Login Page: Enhanced visual appeal -->
+        <div id="loginPage" class="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900 bg-opacity-95">
+            <div class="w-full max-w-md bg-white rounded-xl shadow-2xl p-8 transform transition-all duration-300 hover:scale-[1.01]">
+                <div class="text-center mb-8">
+                    <i data-lucide="laptop-2" class="mx-auto h-16 w-16 text-indigo-600 animate-pulse"></i>
+                    <h1 class="text-3xl font-extrabold text-gray-900 mt-4">LabLink System</h1>
+                    <p class="text-gray-500 mt-2">Sign in to manage lab resources</p>
+                </div>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-gray-700">Select Role</label>
+                        <select id="role" name="role" required class="mt-1 block w-full px-4 py-3 bg-white border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                            <option value="">-- Select Role --</option>
+                            <option value="admin">Administrator</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                            <option value="lab_assistant">Lab Assistant</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                        <input type="text" id="username" name="username" required class="mt-1 block w-full px-4 py-3 bg-white border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition-all" placeholder="e.g., admin">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" required class="mt-1 block w-full px-4 py-3 bg-white border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition-all" placeholder="e.g., admin123">
+                    </div>
+                     <p id="loginError" class="text-red-500 text-sm text-center hidden">Invalid username or password.</p>
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform transform hover:scale-[1.02]">
+                        Secure Login
+                    </button>
+                </form>
+                <div class="text-xs text-gray-400 mt-6 text-center">
+                    <p>Use: admin/admin123, teacher/teacher123, or student/student123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Container -->
+        <div id="dashboardContainer" class="hidden min-h-screen lg:flex">
+            <!-- Sidebar (Desktop View) / Hidden Mobile -->
+            <aside id="sidebar" class="w-64 bg-white shadow-xl flex flex-col p-4 fixed h-full transition-transform duration-300 z-20">
+                 <div class="flex items-center space-x-3 p-2 mb-6 border-b pb-4">
+                     <i data-lucide="monitor-dot" class="h-10 w-10 text-indigo-600"></i>
+                     <span class="text-2xl font-extrabold text-gray-900">LabLink</span>
+                 </div>
+                <nav id="sidebarNav" class="flex-1 space-y-2">
+                    <!-- Nav items will be injected here -->
+                </nav>
+                <div class="mt-auto pt-4 border-t">
+                    <button id="logoutButton" class="w-full flex items-center justify-center space-x-2 p-3 rounded-lg text-gray-600 hover:bg-red-100 hover:text-red-600 transition-colors shadow-md">
+                        <i data-lucide="log-out" class="h-5 w-5"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+            
+            <!-- Mobile Navigation Bar (Visible only on small screens) -->
+            <header id="mobileNav" class="fixed top-0 left-0 right-0 bg-white shadow-lg p-4 lg:hidden flex justify-between items-center z-10">
+                <div class="flex items-center space-x-2">
+                    <button id="openSidebarBtn">
+                         <i data-lucide="menu" class="h-6 w-6 text-indigo-600"></i>
+                    </button>
+                    <span class="text-xl font-bold text-gray-800">LabLink</span>
+                </div>
+                <button id="mobileLogoutBtn" class="py-1 px-3 text-sm rounded-lg text-white bg-red-500 hover:bg-red-600">Logout</button>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="lg:ml-64 flex-1 p-4 lg:p-8 pt-20 lg:pt-8">
+                <header class="flex justify-between items-center mb-8 bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500">
+                    <div>
+                        <h1 id="dashboardTitle" class="text-3xl lg:text-4xl font-extrabold text-gray-900"></h1>
+                        <p id="welcomeMessage" class="text-gray-600 mt-1"></p>
+                    </div>
+                    <!-- Placeholder for user profile or status icons -->
+                </header>
+                <div id="dashboardContent" class="min-h-[70vh]">
+                    <!-- Dashboard content will be injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modalsContainer"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
